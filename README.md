@@ -19,7 +19,6 @@
 - [Project Structure](#project-structure)
 - [Usage](#usage)
 - [Testing](#testing)
-- [Deployment](#deployment)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License](#license)

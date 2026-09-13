@@ -1,58 +1,165 @@
-<section>
-  <header>
-    <hgroup>
-      <h1>Welcome in</h1>
-      <div class="logo"><img src="assets/tikki-logo.png" alt="Tikki App logo" /></div>
-      <h2>The all-in-one platform that centralizes your internal ticket workflow.</h2>
-    </hgroup>
-    <div class="buttons">
-      <button routerLink="/register" >
-        Register your Team
-      </button>
-      <button routerLink="/login" >
-         Enter your Hub
-      </button>
+<div class="wrap">
+  <nav>
+    <div class="nav-row">
+      <div class="brand"><img src="assets/tikki-logo.png" alt="Tikki App logo" /></div>
+      <div class="nav-actions">
+        <a routerLink="/login" class="btn">Enter your hub</a>
+        <a routerLink="/register" class="btn">Register your team</a>
+      </div>
     </div>
-  </header>
-  <div class="description">
-    <article id="feature-1">
-      <div class="feature-text">
-        <h4>Teams Personalized Management</h4>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span>Built for internal ops teams</div>
+      <h1>One hub for every ticket your team touches.</h1>
+      <p class="hero-sub">
+        Tikkin centralizes ticket creation, assignment, and team chat in a single workflow, so
+        nothing sits in an inbox and nobody has to ask "who's on this?"
+      </p>
+      <div class="hero-ctas">
+        <a routerLink="/register" class="btn">Register your team</a>
+        <a routerLink="/login" class="btn">Enter your hub</a>
+      </div>
+    </div>
+
+    <div class="board-frame">
+      <div class="board-head">
+        <span>Tickets / this week</span>
+        <span>All departments</span>
+      </div>
+      <div class="board-cols">
+        <div>
+          <div class="col-label"><span class="sw is-open"></span>Open</div>
+          <div class="ticket-chip" style="animation-delay: 0.05s">
+            <span class="id">#0142</span>
+            <span class="title">AC not cooling — 2nd floor</span>
+            <span class="dept">Facilities</span>
+            <span class="tag prio-medium">Medium</span>
+          </div>
+          <div class="ticket-chip" style="animation-delay: 0.15s">
+            <span class="id">#0145</span>
+            <span class="title">New hire laptop &amp; badge setup</span>
+            <span class="dept">IT</span>
+            <span class="tag prio-low">Low</span>
+          </div>
+        </div>
+        <div>
+          <div class="col-label"><span class="sw is-prog"></span>In progress</div>
+          <div class="ticket-chip" style="animation-delay: 0.25s">
+            <span class="id">#0138</span>
+            <span class="title">Vendor invoice awaiting approval</span>
+            <span class="dept">Finance</span>
+            <span class="tag prio-high">High</span>
+          </div>
+        </div>
+        <div>
+          <div class="col-label"><span class="sw is-done"></span>Resolved</div>
+          <div class="ticket-chip" style="animation-delay: 0.35s">
+            <span class="id">#0130</span>
+            <span class="title">VPN access restored for remote hire</span>
+            <span class="dept">IT</span>
+            <span class="tag prio-medium">Medium</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="features-band">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Built around how a ticket actually moves.</h2>
         <p>
-          Take full control of your team with personalized management tools. Assign roles, define
-          responsibilities, and create custom workflows that fit your organization’s unique needs.
-          Stay on top of who’s working on what and ensure everyone is aligned and productive.
+          Every part of Tikkin maps to a real step in the workflow, from the moment a ticket is
+          opened to the moment it's marked resolved.
         </p>
       </div>
-      <div>
-        <img src="assets/advisors.png" alt="Teams feature icon" />
+
+      <div class="bento">
+        <div class="card card-lifecycle">
+          <svg
+            class="feature-icon"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="32" cy="18" r="9" fill="currentColor" />
+            <circle cx="12" cy="22" r="7" fill="currentColor" />
+            <circle cx="52" cy="22" r="7" fill="currentColor" />
+            <path d="M32 30c-9 0-16 6-16 14v6h32v-6c0-8-7-14-16-14z" fill="currentColor" />
+            <path d="M12 32c-6.5 0-11 4.5-11 10v6h11" fill="currentColor" />
+            <path d="M52 32c6.5 0 11 4.5 11 10v6H52" fill="currentColor" />
+          </svg>
+          <h3>Teams Personalized Management</h3>
+          <p>
+            Take full control of your team with personalized management tools. Assign roles, define
+            responsibilities, and create custom workflows that fit your organization's unique needs.
+            Stay on top of who's working on what and ensure everyone is aligned and productive.
+          </p>
+        </div>
+
+        <div class="card card-small">
+          <svg
+            class="feature-icon feature-icon--sm"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <rect x="6" y="10" width="52" height="34" rx="2" fill="currentColor" />
+            <rect x="24" y="44" width="16" height="6" fill="currentColor" />
+            <rect x="18" y="50" width="28" height="4" fill="currentColor" />
+            <polyline
+              points="14,34 24,26 32,29 46,16"
+              stroke="var(--background-color)"
+              stroke-width="3"
+              fill="none"
+            />
+            <circle cx="14" cy="34" r="2.6" fill="var(--background-color)" />
+            <circle cx="24" cy="26" r="2.6" fill="var(--background-color)" />
+            <circle cx="32" cy="29" r="2.6" fill="var(--background-color)" />
+            <circle cx="46" cy="16" r="2.6" fill="var(--background-color)" />
+          </svg>
+          <h3>Performance Review Tools</h3>
+          <p>
+            Turn insights into action with built-in performance review tools. Track progress,
+            monitor achievements, and generate detailed reports that make it easy to provide
+            meaningful feedback. Help your team grow and achieve their goals efficiently.
+          </p>
+        </div>
+
+        <div class="card card-small">
+          <svg
+            class="feature-icon feature-icon--sm"
+            viewBox="0 0 64 64"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="26" cy="26" r="22" fill="currentColor" />
+            <path
+              d="M16 27l7 7 13-14"
+              stroke="var(--background-color)"
+              stroke-width="4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              fill="none"
+            />
+            <rect x="40" y="40" width="20" height="6" rx="1" fill="currentColor" />
+            <rect x="47" y="33" width="6" height="20" rx="1" fill="currentColor" />
+          </svg>
+          <h3>Efficiency &amp; Productivity</h3>
+          <p>
+            Our platforms are designed to optimize efficiency and productivity. Streamline
+            workflows, eliminate manual processes, and empower teams to focus on what matters most.
+            Boost productivity and unlock the potential of your organization.
+          </p>
+        </div>
       </div>
-    </article>
-    <article id="feature-2">
-      <div class="feature-text">
-        <h4>Performance Review Tools</h4>
-        <p>
-          Turn insights into action with built-in performance review tools. Track progress, monitor
-          achievements, and generate detailed reports that make it easy to provide meaningful
-          feedback. Help your team grow and achieve their goals efficiently.
-        </p>
-      </div>
-      <div>
-        <img src="assets/performance.png" alt="Performance feature icon" />
-      </div>
-    </article>
-    <article id="feature-3">
-      <div class="feature-text">
-        <h4>Efficiency & Productivity</h4>
-        <p>
-          Our platforms are designed to optimize efficiency and productivity. Streamline workflows,
-          eliminate manual processes, and empower teams to focus on what matters most. Boost
-          productivity and unlock the potential of your organization.
-        </p>
-      </div>
-      <div>
-        <img src="assets/add-tasks.png" alt="Performance feature icon" />
-      </div>
-    </article>
+    </div>
   </div>
-</section>
+
+  <footer class="wrap">
+    <img src="assets/tikki-logo.png" alt="Tikki App logo" class="footer-logo" />
+    <span>Internal ticket workflow, in one hub.</span>
+  </footer>
+</div>
