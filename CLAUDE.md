@@ -26,6 +26,7 @@ pnpm test:happy-ticket
 Supabase credentials are **not committed**. Before running `pnpm start`:
 
 1. Create `src/.env` with:
+
    ```
    SUPABASE_URL=your_supabase_project_url
    SUPABASE_KEY=your_supabase_anon_key
@@ -49,17 +50,19 @@ Two root layouts, chosen in `app.routes.ts`:
 - `AuthLayout` — all authenticated pages, wrapped by `authGuard`. The layout itself computes which nav links to show based on `role_id`.
 
 All dashboard child routes are lazy-loaded per role:
-| Route | Guard `role` | Role |
-|---|---|---|
-| `/dashboard-admin` | `0` | Company (owner) |
-| `/dashboard-manager` | `1` | Head of Department |
-| `/dashboard-user` | `2` | Team Member |
+
+| Route                | Guard `role` | Role               |
+| -------------------- | ------------ | ------------------ |
+| `/dashboard-admin`   | `0`          | Company (owner)    |
+| `/dashboard-manager` | `1`          | Head of Department |
+| `/dashboard-user`    | `2`          | Team Member        |
 
 Each dashboard's `.routes.ts` composes its own set of feature pages (tickets, teams, kanban, chat).
 
 ### Auth & State (`supabaseAuth` service)
 
 `supabaseAuth` (`core/services/supabase/supabaseAuth.ts`) is the central auth + session state holder:
+
 - `sessionSignal` — raw Supabase session
 - `appUser` — the `User` row from the `users` table (includes `role_id`, `department_id`, etc.)
 - `tickets` / `users` — globally cached arrays loaded on login
@@ -91,3 +94,7 @@ Display-layer transforms live in `src/app/shared/pipes/`. They convert numeric r
 ### Error Handling
 
 Throw `new AppError(supabaseErrorCode)` from services. `GlobalErrorHandler` and `error-mapping.ts` translate codes to user-facing messages. Do not use raw `Error` or `console.error` for expected failures.
+
+### Testing
+
+The dashboards components for user, company and head are baing tested for initialization of the correct data and rendering of the correct elements. The kanban feature is being tested by running the command `pnpm test:happy-ticket` to verify that the interactions with the kanban board produce the expected modifications to the tickets entities in the database, testing their happy path.
